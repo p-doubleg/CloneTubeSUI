@@ -7,4 +7,5 @@
 
 protocol NetworkServicing {
     func fetchVideos(_ category: VideoCategory) async throws -> [Video]
+    func fetchShorts(_ category: VideoCategory) async throws -> [Video]
 }

@@ -13,11 +13,32 @@ struct HomeView: View {
     
     var body: some View {
         VStack(spacing: 0) {
+            
             TopBarView(onAction: viewModel.handleTopBarAction)
+            Divider()
+            filtersView
+            
             scrollView
         }
         .background(Color(.systemBackground))
         .onAppear(perform: viewModel.onAppear)
+    }
+    
+    private var filtersView: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            LazyHStack {
+                ForEach(VideoCategory.allCases) { category in
+                    FilterButton(
+                        category: category,
+                        isSelected: category == viewModel.filter,
+                        action: { viewModel.onFilterTap(category) }
+                    )
+                    .padding(.horizontal, 2)
+                }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.vertical, 12)
     }
     
     private var scrollView: some View {
