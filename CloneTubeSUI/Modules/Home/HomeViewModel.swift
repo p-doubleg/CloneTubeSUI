@@ -11,11 +11,13 @@ import SwiftUI
 final class HomeViewModel: ObservableObject {
     
     @Published var videos: [Video] = []
+    @Published var shorts: [Video] = []
     
     private let networkService: NetworkServicing = MockNetworkService()
     
     func onAppear() {
         fetchVideos(.all)
+        fetchShorts(.all)
     }
     
     func handleTopBarAction(_ action: TopBarAction) {
@@ -40,6 +42,21 @@ final class HomeViewModel: ObservableObject {
                 await MainActor.run {
                     withAnimation {
                         videos = fetchedVideos
+                    }
+                }
+            } catch {
+                print(error)
+            }
+        }
+    }
+    
+    private func fetchShorts(_ category: VideoCategory) {
+        Task {
+            do {
+                let fetchedShorts = try await networkService.fetchVideos(category)
+                await MainActor.run {
+                    withAnimation {
+                        shorts = fetchedShorts
                     }
                 }
             } catch {

@@ -14,17 +14,34 @@ struct HomeView: View {
     var body: some View {
         VStack(spacing: 0) {
             TopBarView(onAction: viewModel.handleTopBarAction)
-            videoScrollView
+            scrollView
         }
         .background(Color(.systemBackground))
         .onAppear(perform: viewModel.onAppear)
     }
     
-    private var videoScrollView: some View {
+    private var scrollView: some View {
         ScrollView {
-            LazyVStack(spacing: 6) {
+            shortsScrollView
+            videoListView
+        }
+    }
+    
+    private var videoListView: some View {
+        LazyVStack(spacing: 6) {
+            ForEach(viewModel.videos) { video in
+                VideoPreviewView(video: video)
+            }
+        }
+    }
+    
+    private var shortsScrollView: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            LazyHStack {
                 ForEach(viewModel.videos) { video in
-                    VideoPreviewView(video: video)
+                    ShortsPreviewView(video: video)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 20)
                 }
             }
         }
