@@ -44,10 +44,7 @@ enum TabBarItem: CaseIterable {
     var view: some View {
         switch self {
         case .home:
-            Color.white
-                .ignoresSafeArea()
-                .overlay(Text("Home View"))
-            
+            HomeView()
         case .shorts:
             Color.white
                 .ignoresSafeArea()

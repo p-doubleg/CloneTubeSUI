@@ -11,13 +11,24 @@ import SwiftUI
 struct CloneTubeSUIApp: App {
     
     init() {
-        UITabBar.appearance().unselectedItemTintColor = .black
-        UITabBar.appearance().tintColor = .black
+        configureTabBarAppearance()
     }
     
     var body: some Scene {
         WindowGroup {
             TabBarView()
+                .preferredColorScheme(.light)
         }
+    }
+    
+    private func configureTabBarAppearance() {
+        let appearance = UITabBarAppearance()
+        appearance.configureWithOpaqueBackground()
+        appearance.backgroundColor = .white
+        appearance.stackedLayoutAppearance.selected.iconColor = .black
+        appearance.stackedLayoutAppearance.normal.iconColor = .black
+        
+        UITabBar.appearance().standardAppearance = appearance
+        UITabBar.appearance().scrollEdgeAppearance = appearance
     }
 }
