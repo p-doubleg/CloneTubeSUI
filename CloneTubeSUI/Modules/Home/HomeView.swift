@@ -14,8 +14,23 @@ struct HomeView: View {
     var body: some View {
         VStack(spacing: 0) {
             TopBarView(onAction: viewModel.handleTopBarAction)
-            Spacer()
+            videoScrollView
         }
         .background(Color(.systemBackground))
+        .onAppear(perform: viewModel.onAppear)
     }
+    
+    private var videoScrollView: some View {
+        ScrollView {
+            LazyVStack(spacing: 6) {
+                ForEach(viewModel.videos) { video in
+                    VideoPreviewView(video: video)
+                }
+            }
+        }
+    }
+}
+
+#Preview {
+    HomeView()
 }

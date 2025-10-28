@@ -6,8 +6,17 @@
 //
 
 import Foundation
+import SwiftUI
 
 final class HomeViewModel: ObservableObject {
+    
+    @Published var videos: [Video] = []
+    
+    private let networkService: NetworkServicing = MockNetworkService()
+    
+    func onAppear() {
+        fetchVideos(.all)
+    }
     
     func handleTopBarAction(_ action: TopBarAction) {
         switch action {
@@ -21,6 +30,21 @@ final class HomeViewModel: ObservableObject {
             print("Navigate to search")
         case .profileTapped:
             print("Open profile menu")
+        }
+    }
+    
+    private func fetchVideos(_ category: VideoCategory) {
+        Task {
+            do {
+                let fetchedVideos = try await networkService.fetchVideos(category)
+                await MainActor.run {
+                    withAnimation {
+                        videos = fetchedVideos
+                    }
+                }
+            } catch {
+                print(error)
+            }
         }
     }
 }
