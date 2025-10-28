@@ -9,9 +9,15 @@ import SwiftUI
 
 @main
 struct CloneTubeSUIApp: App {
+    
+    init() {
+        UITabBar.appearance().unselectedItemTintColor = .black
+        UITabBar.appearance().tintColor = .black
+    }
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            TabBarView()
         }
     }
 }
