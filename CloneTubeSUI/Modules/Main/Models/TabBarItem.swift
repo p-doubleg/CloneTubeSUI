@@ -41,15 +41,13 @@ enum TabBarItem: CaseIterable {
     }
     
     @ViewBuilder
-    var view: some View {
+    func view(selectedTab: Binding<TabBarItem>) -> some View {
         switch self {
         case .home:
             HomeView()
         case .shorts:
-            Color.white
-                .ignoresSafeArea()
-                .overlay(Text("Shorts View"))
-            
+            ShortsView(selectedTab: selectedTab)
+                .toolbar(.hidden, for: .tabBar)
         case .addVideo:
             Color.white
                 .ignoresSafeArea()

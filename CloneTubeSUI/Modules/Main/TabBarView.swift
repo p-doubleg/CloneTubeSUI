@@ -13,7 +13,7 @@ struct TabBarView: View {
     var body: some View {
         TabView(selection: $selectedTab) {
             ForEach(TabBarItem.allCases, id: \.self) { item in
-                item.view
+                item.view(selectedTab: $selectedTab)
                     .tabItem {
                         TabBarButton(
                             tabBarItem: item,
